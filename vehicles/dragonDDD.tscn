@@ -486,6 +486,7 @@ skeleton = NodePath("")
 
 [node name="wheelFL" type="VehicleWheel3D" parent="." unique_id=1827993574]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.246, 0.141, 4.873)
+engine_force = 10000.0
 steering = 0.08726646
 use_as_steering = true
 wheel_radius = 0.13
@@ -499,6 +500,7 @@ skeleton = NodePath("")
 
 [node name="wheelFR" type="VehicleWheel3D" parent="." unique_id=420367774]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.246, 0.141, 4.873)
+engine_force = 10000.0
 steering = 0.08726646
 use_as_steering = true
 wheel_radius = 0.13
@@ -512,6 +514,7 @@ skeleton = NodePath("")
 
 [node name="wheelRL" type="VehicleWheel3D" parent="." unique_id=2083887791]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.585, 0.503, -0.792)
+engine_force = 10000.0
 use_as_traction = true
 
 [node name="tire-rear_left" type="MeshInstance3D" parent="wheelRL" unique_id=626379902]
@@ -521,6 +524,7 @@ skeleton = NodePath("")
 
 [node name="wheelRR" type="VehicleWheel3D" parent="." unique_id=1581187153]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.585, 0.503, -0.792)
+engine_force = 10000.0
 use_as_traction = true
 
 [node name="tire-rear_right" type="MeshInstance3D" parent="wheelRR" unique_id=372165359]

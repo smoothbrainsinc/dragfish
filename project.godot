@@ -45,6 +45,7 @@ config/icon="res://icon.svg"
 
 [autoload]
 
+VehicleDebug="*res://scripts/vehicle_debug.gd"
 GameManager="*res://scripts/game/GameManager.gd"
 Log="*uid://blhj2ssc72n0t"
 RunLogger="*uid://c7ggm4k05oo7m"
