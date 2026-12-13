@@ -1,7 +1,7 @@
 [gd_scene format=4 uid="uid://cldipfai7u8p1"]
 
-[ext_resource type="PackedScene" uid="uid://ignpdv10rx52" path="res://Lakes/fuckyouwater/boujie_water_shader-8b933c4428d6984029cba52cebc224449ac74549/addons/boujie_water_shader/prefabs/deep_ocean.tscn" id="1_if2rg"]
-[ext_resource type="Script" uid="uid://gq3oecp72a27" path="res://Lakes/hell_lake/water_surface.gd" id="2_mfhla"]
+[ext_resource type="PackedScene" path="res://Lakes/fuckyouwater/boujie_water_shader-8b933c4428d6984029cba52cebc224449ac74549/addons/boujie_water_shader/prefabs/deep_ocean.tscn" id="1_if2rg"]
+[ext_resource type="Script" uid="uid://gq3oecp72a27" path="res://Lakes/pentagram_lake/water_surface.gd" id="2_mfhla"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_h7q4p"]
 

@@ -16,9 +16,11 @@ const TRAIL_EVERY := 3        # physics frames between trail points
 const RESCAN_SECONDS := 0.5
 
 var _on := false
-var _cars: Array[VehicleController] = []
+var _cars: Array = []
 var _trails := {}             # VehicleController -> PackedVector3Array
 var _mesh := ImmediateMesh.new()
+var _verts := PackedVector3Array()
+var _colors := PackedColorArray()
 var _label := Label.new()
 var _rescan := 0.0
 
@@ -68,19 +70,33 @@ func _physics_process(delta: float) -> void:
 		_find_cars(get_tree().root)
 
 	_mesh.clear_surfaces()
-	if _cars.is_empty():
-		_label.text = "Vehicle debug: no cars found"
-		return
+	_verts.clear()
+	_colors.clear()
 
 	var text := ""
-	_mesh.surface_begin(Mesh.PRIMITIVE_LINES)
 	for car in _cars:
-		if not is_instance_valid(car) or not car.initialized:
+		if not _usable(car):
 			continue
 		_draw_car(car)
 		text += _car_text(car) + "\n"
-	_mesh.surface_end()
-	_label.text = text
+
+	if not _verts.is_empty():
+		_mesh.surface_begin(Mesh.PRIMITIVE_LINES)
+		for i in _verts.size():
+			_mesh.surface_set_color(_colors[i])
+			_mesh.surface_add_vertex(_verts[i])
+		_mesh.surface_end()
+	_label.text = text if text != "" else "Vehicle debug: no cars in the race yet"
+
+
+## A car can be removed between rescans, so check it every frame.
+func _usable(car) -> bool:
+	if not is_instance_valid(car) or not car.is_inside_tree() or not car.initialized:
+		return false
+	for w in car.all_wheels:
+		if not is_instance_valid(w) or not w.is_inside_tree():
+			return false
+	return true
 
 
 func _find_cars(node: Node) -> void:
@@ -160,7 +176,7 @@ func _car_text(car: VehicleController) -> String:
 
 
 func _line(a: Vector3, b: Vector3, c: Color) -> void:
-	_mesh.surface_set_color(c)
-	_mesh.surface_add_vertex(a)
-	_mesh.surface_set_color(c)
-	_mesh.surface_add_vertex(b)
+	_verts.append(a)
+	_colors.append(c)
+	_verts.append(b)
+	_colors.append(c)

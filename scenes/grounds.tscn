@@ -1,8 +1,8 @@
 [gd_scene format=3 uid="uid://bbssvd4xrvryt"]
 
 [ext_resource type="PackedScene" uid="uid://dx6q122k2ccbk" path="res://scenes/water_creatures.tscn" id="2_tbi4r"]
-[ext_resource type="PackedScene" uid="uid://b7o15nptte5ro" path="res://Lakes/pentagram_lake/pentagram_lake_redo.tscn" id="3_k0iur"]
-[ext_resource type="PackedScene" uid="uid://dk1dggplpgx35" path="res://Lakes/pentagram_lake/pentagram_lake_redo_water_surface.tscn" id="4_d8sy1"]
+[ext_resource type="PackedScene" uid="uid://b7o15nptte5ro" path="res://Lakes/pentagram_lake/pentagram_lake.tscn" id="3_k0iur"]
+[ext_resource type="PackedScene" uid="uid://dk1dggplpgx35" path="res://Lakes/pentagram_lake/pentagram_lake_water.tscn" id="4_d8sy1"]
 [ext_resource type="PackedScene" uid="uid://cscff7ewanuxf" path="res://scenes/track.tscn" id="5_jbnud"]
 
 [node name="grounds" type="Node3D" unique_id=683886069]
@@ -13,7 +13,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -28.70221, -476.70313)
 [node name="track" parent="." unique_id=982529315 instance=ExtResource("5_jbnud")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 0, 633.545)
 
-[node name="pentagram_lake_redo" parent="." unique_id=530606564 instance=ExtResource("3_k0iur")]
+[node name="pentagram_lake_water" parent="." unique_id=1501689785 instance=ExtResource("4_d8sy1")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1, 0)
 
-[node name="pentagram_lake_redo_water_surface" parent="." unique_id=1109965121 instance=ExtResource("4_d8sy1")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -3.0531006, 0)
+[node name="pentagram_lake" parent="." unique_id=1829124686 instance=ExtResource("3_k0iur")]

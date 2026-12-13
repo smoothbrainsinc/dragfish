@@ -29,12 +29,9 @@ friction_coefficient = 1.3
 
 [sub_resource type="Resource" id="Resource_vbjan"]
 script = ExtResource("3_c1ypq")
-engine_force = 50.0
 radius = 0.13
 rest_length = 0.01
-friction_slip = 100.0
-suspension_travel = 0.02
-suspension_stiffness = 10.0
+suspension_travel = 0.01
 metadata/_custom_type_script = "uid://dgwtba5ryj11c"
 
 [sub_resource type="Resource" id="Resource_f8llp"]
@@ -46,11 +43,9 @@ optimal_slip_ratio = 0.2
 
 [sub_resource type="Resource" id="Resource_3x5my"]
 script = ExtResource("3_c1ypq")
-engine_force = 50.0
 rest_length = 0.01
-friction_slip = 100.0
-suspension_travel = 0.02
-suspension_stiffness = 10.0
+friction_slip = 25.0
+suspension_travel = 0.1
 metadata/_custom_type_script = "uid://dgwtba5ryj11c"
 
 [sub_resource type="Resource" id="Resource_k7kr5"]
