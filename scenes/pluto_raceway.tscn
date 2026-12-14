@@ -60,7 +60,7 @@ shader_parameter/starmap_flip_u = false
 shader_parameter/starmap_flip_v = false
 shader_parameter/starmap_alignment = Vector3(2.68288, -0.25891, 0.40101)
 shader_parameter/star_rotation_offset = 9.38899
-shader_parameter/star_rotation = -11.108632114395899
+shader_parameter/star_rotation = -11.567962492103455
 shader_parameter/star_tilt = -1.2915436464758039
 shader_parameter/star_field_color = Color(1, 1, 1, 1)
 shader_parameter/star_field_texture = ExtResource("17_gp0fs")
@@ -76,8 +76,8 @@ shader_parameter/cirrus_absorption = 2.0
 shader_parameter/cirrus_sky_tint_fade = 0.5
 shader_parameter/cirrus_size = 1.0
 shader_parameter/cirrus_uv = Vector2(0.16, 0.11)
-shader_parameter/cirrus_position1 = Vector2(0.5565158, 0.5565158)
-shader_parameter/cirrus_position2 = Vector2(0.5565158, 0.5565158)
+shader_parameter/cirrus_position1 = Vector2(0.24111249, 0.24111249)
+shader_parameter/cirrus_position2 = Vector2(0.24111249, 0.24111249)
 shader_parameter/cirrus_texture = ExtResource("13_8jgqo")
 shader_parameter/cumulus_visible = true
 shader_parameter/cumulus_intensity = 0.6
@@ -87,7 +87,7 @@ shader_parameter/cumulus_absorption = 2.0
 shader_parameter/cumulus_noise_freq = 2.7
 shader_parameter/cumulus_sky_tint_fade = 0.0
 shader_parameter/cumulus_size = 0.5
-shader_parameter/cumulus_position = Vector2(2.7824218, 2.7824218)
+shader_parameter/cumulus_position = Vector2(6.2056623, 6.2056623)
 shader_parameter/cumulus_texture = ExtResource("14_023cl")
 shader_parameter/cumulus_partial_mie_phase = Vector3(0.957564, 1.042436, 0.412)
 shader_parameter/cumulus_mie_intensity = 1.0
@@ -97,7 +97,7 @@ shader_parameter/azimuthal_grid_rotation_offset = 0.03
 shader_parameter/show_equatorial_grid = false
 shader_parameter/equatorial_grid_color = Color(0, 0.75, 1, 1)
 shader_parameter/equatorial_grid_rotation_offset = 0.03
-shader_parameter/moon_matrix = Basis(0.79834986, -0.5788658, -0.1659871, 0.19276568, 0.5067904, -0.84024096, 0.57050747, 0.6388097, 0.5161815)
+shader_parameter/moon_matrix = Basis(0.97967076, -0.19283973, -0.055295914, 0.063170016, 0.5581517, -0.8273307, 0.19040576, 0.8070187, 0.5589868)
 
 [sub_resource type="Sky" id="Sky_fblcv"]
 sky_material = SubResource("ShaderMaterial_1scdv")
@@ -106,7 +106,7 @@ sky_material = SubResource("ShaderMaterial_1scdv")
 background_mode = 2
 sky = SubResource("Sky_fblcv")
 ambient_light_source = 3
-ambient_light_color = Color(1, 1, 1, 1)
+ambient_light_color = Color(0.9488471, 0.9488471, 0.9488471, 1)
 reflected_light_source = 2
 tonemap_mode = 3
 tonemap_white = 6.0
@@ -120,34 +120,38 @@ script = ExtResource("1_8jgqo")
 environment = SubResource("Environment_i7nld")
 camera_attributes = SubResource("CameraAttributesPractical_w8701")
 script = ExtResource("19_x5deg")
-current_time = 12.750277777777777
+editor_time_enabled = false
+game_time_enabled = false
+current_time = 14.5
 minutes_per_day = 1440.0
 wind_direction = 2.35619451204804
 metadata/_custom_type_script = "uid://deo0gxkmk2ahd"
 
 [node name="SunLight" type="DirectionalLight3D" parent="Sky3D" unique_id=784184322]
-transform = Transform3D(0.92842966, 0.2757807, -0.24892475, 0, 0.670038, 0.74232686, 0.37150845, -0.68919826, 0.62208307, -0.24892475, 0.74232686, 0.62208307)
+transform = Transform3D(0.6779121, 0.40348116, -0.61452276, 0, 0.83592284, 0.5488472, 0.73514295, -0.37207016, 0.5666822, -0.6145227, 0.54884714, 0.56668216)
 shadow_enabled = true
 
 [node name="MoonLight" type="DirectionalLight3D" parent="Sky3D" unique_id=1445646232]
-transform = Transform3D(0, -0.82129246, 0.5705075, 0.6284991, 0.44374666, 0.63880974, -0.77781034, 0.35856345, 0.5161816, 0.57050747, 0.6388097, 0.5161815)
+transform = Transform3D(0, -0.98170555, 0.1904058, 0.5694037, 0.15652461, 0.80701894, -0.822058, 0.10841777, 0.5589868, 0.19040579, 0.8070189, 0.5589867)
 light_color = Color(0.572549, 0.776471, 0.956863, 1)
 light_energy = 0.0
 
 [node name="SkyDome" type="Node" parent="Sky3D" unique_id=1834762654]
 script = ExtResource("20_ct7iu")
-sun_azimuth = -3.5222259
-sun_altitude = -0.7342599
-moon_azimuth = -2.306244
-moon_altitude = -0.8778462
+sun_azimuth = -3.9674702
+sun_altitude = -0.9898119
+moon_azimuth = -2.8132925
+moon_altitude = -0.63171
 wind_direction = 2.35619451204804
 
 [node name="TimeOfDay" type="Node" parent="Sky3D" unique_id=690712443]
 script = ExtResource("21_2f0hn")
+editor_time_enabled = false
+game_time_enabled = false
 dome_path = NodePath("../SkyDome")
 minutes_per_day = 1440.0
 system_sync = true
-current_time = 12.750277777777777
+current_time = 14.5
 day = 13
 month = 12
 year = 2026

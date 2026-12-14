@@ -7,7 +7,7 @@ uniform vec3 shallow_color : source_color = vec3(0.06, 0.42, 0.50);
 uniform vec3 deep_color : source_color = vec3(0.01, 0.09, 0.18);
 uniform vec3 foam_color : source_color = vec3(0.92, 0.96, 1.0);
 uniform float beer_factor : hint_range(0.01, 2.0) = 0.22;
-uniform float foam_depth : hint_range(0.05, 5.0) = 1.6;
+uniform float foam_depth : hint_range(0.05, 5.0) = 2.2;
 uniform float foam_cutoff : hint_range(0.0, 1.0) = 0.45;
 
 // --- Gerstner Wave Layers (Shared with CPU Physics) ---
@@ -107,8 +107,21 @@ void fragment() {
 	// Fresnel reflection boost at grazing angles
 	float fresnel = pow(1.0 - clamp(dot(NORMAL, VIEW), 0.0, 1.0), 4.0);
 
-	ALBEDO = mix(final_water, foam_color, foam_mask);
-	ROUGHNESS = mix(0.05, 0.45, foam_mask);
-	SPECULAR = mix(0.65, 0.2, foam_mask) + fresnel * 0.25;
-	ALPHA = FRONT_FACING ? 1.0 : 0.82;
+	if (FRONT_FACING) {
+		ALBEDO = mix(final_water, foam_color, foam_mask);
+		ROUGHNESS = mix(0.05, 0.45, foam_mask);
+		SPECULAR = mix(0.65, 0.2, foam_mask) + fresnel * 0.25;
+		ALPHA = 1.0;
+	} else {
+		// Looking UP from underwater: bright sun refraction overhead, deep teal toward the horizon
+		float up_view = clamp(dot(vec3(0.0, -1.0, 0.0), VIEW), 0.0, 1.0);
+		float snell_window = smoothstep(0.35, 0.85, up_view);
+		vec3 underwater_surface = mix(deep_color * 1.4, bg_color * vec3(0.55, 0.85, 0.95), snell_window);
+		ALBEDO = underwater_surface;
+		EMISSION = underwater_surface * 0.45;
+		ROUGHNESS = 0.12;
+		SPECULAR = 0.8;
+		ALPHA = 0.92;
+	}
+
 }
