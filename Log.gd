@@ -7,20 +7,20 @@ enum Category {
 
 # Turn any category on (true) or off (false) here. Nothing else to touch.
 var enabled: Dictionary = {
-	Category.PHYSICS: false,
-	Category.SHIFT: false,
+	Category.PHYSICS: true,
+	Category.SHIFT: true,
 	Category.CHUTE: false,
-	Category.WHEELS: false,
-	Category.GENERAL: false,
-	Category.LATERAL: false,   # tire sideways-slip spam, every 0.25s
-	Category.ENGINE: false,
-	Category.SETUP: false,      # startup / config messages
-	Category.TREE: true,
+	Category.WHEELS: true,
+	Category.GENERAL: true,
+	Category.LATERAL: true,   # tire sideways-slip spam, every 0.25s
+	Category.ENGINE: true,
+	Category.SETUP: true,      # startup / config messages
+	Category.TREE: false,
 	Category.TIMING: true,
 	Category.RACE: true,
 	Category.CAMERA: false,
-	Category.UI: true,
-	Category.WORLD: true,      # fish, weeds, water, fps
+	Category.UI: false,
+	Category.WORLD: false,      # fish, weeds, water, fps
 	Category.TEST: false,
 }
 
