@@ -118,6 +118,9 @@ func _physics_process(delta: float) -> void:
 
 	if wheel_sync_grace_timer > 0.0:
 		wheel_sync_grace_timer -= delta
+		
+	var v := linear_velocity.length()
+	apply_central_force(-global_transform.basis.y * vehicle_config.downforce_coefficient * v * v)
 
 	# Gated: Only format the string if PHYSICS logging is enabled
 	if Log.enabled[Log.Category.PHYSICS] and Engine.get_physics_frames() % 120 == 0:

@@ -3,8 +3,7 @@
 [ext_resource type="ArrayMesh" uid="uid://cl3s805o7jday" path="res://vehicles/real_drag_body_mesh.res" id="1_d3alw"]
 [ext_resource type="ArrayMesh" uid="uid://rbbd0vfvr341" path="res://vehicles/real_drag_wheelie_bar_mesh.res" id="2_aej34"]
 [ext_resource type="Script" uid="uid://bkedrkwswuoeu" path="res://scripts/parachute.gd" id="3_26gc8"]
-[ext_resource type="Script" uid="uid://b54q5ewfrcqlw" path="res://vehicles/exhaust_pipes_flames.gd" id="4_2u0vj"]
-[ext_resource type="Texture2D" uid="uid://dvdpt5t2hlb2p" path="res://assets/sprites/LeLu's Noise Pack/T_fire_flipbook4_sm.png" id="5_aej34"]
+[ext_resource type="PackedScene" uid="uid://cnbgq80wfg2jb" path="res://exhaust_flames.tscn" id="4_2u0vj"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_d3alw"]
 albedo_color = Color(1, 0.34509805, 1, 1)
@@ -390,9 +389,6 @@ _surfaces = [{
 blend_shape_mode = 0
 shadow_mesh = SubResource("ArrayMesh_teg7b")
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_aej34"]
-albedo_color = Color(0.025820246, 0.46639594, 0.7415135, 1)
-
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_26gc8"]
 resource_name = "Material.008"
 cull_mode = 2
@@ -513,35 +509,48 @@ script = ExtResource("3_26gc8")
 transform = Transform3D(0.99999994, 0, 0, 3.5527137e-15, 1, 0, 0, 0, 0.99999994, 0, 0, 0)
 mesh = SubResource("ArrayMesh_2u0vj")
 skeleton = NodePath("")
-surface_material_override/0 = SubResource("StandardMaterial3D_aej34")
 
 [node name="exhaust-pipes" type="MeshInstance3D" parent="." unique_id=1602025607]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.00045044225, 0.29039237, 0.019587224)
 mesh = SubResource("ArrayMesh_aej34")
 skeleton = NodePath("")
-script = ExtResource("4_2u0vj")
-flame_texture = ExtResource("5_aej34")
 
 [node name="exhaust_marker_0" type="Node3D" parent="exhaust-pipes" unique_id=1758997450]
 transform = Transform3D(0.765749, 0.64313954, 0, -0.64313954, 0.765749, 0, 0, 0, 1, 0.82514167, 0.20773688, 0.21945012)
 
+[node name="CPUParticles3D" parent="exhaust-pipes/exhaust_marker_0" unique_id=1478183737 instance=ExtResource("4_2u0vj")]
+
 [node name="exhaust_marker_1" type="Node3D" parent="exhaust-pipes" unique_id=1993762819]
 transform = Transform3D(0.8253821, -0.5645745, 0, 0.5645745, 0.8253821, 0, 0, 0, 1, -0.84834754, 0.14703766, 0.22331181)
+
+[node name="CPUParticles3D" parent="exhaust-pipes/exhaust_marker_1" unique_id=387595013 instance=ExtResource("4_2u0vj")]
 
 [node name="exhaust_marker_2" type="Node3D" parent="exhaust-pipes" unique_id=859282127]
 transform = Transform3D(0.7847764, 0.619779, 0, -0.619779, 0.7847764, 0, 0, 0, 1, 0.8331242, 0.21205738, 0.06463256)
 
+[node name="CPUParticles3D" parent="exhaust-pipes/exhaust_marker_2" unique_id=19491263 instance=ExtResource("4_2u0vj")]
+
 [node name="exhaust_marker_3" type="Node3D" parent="exhaust-pipes" unique_id=1026719686]
 transform = Transform3D(0.81935817, -0.573282, 0, 0.573282, 0.81935817, 0, 0, 0, 1, -0.844868, 0.13659447, 0.06636842)
+
+[node name="CPUParticles3D" parent="exhaust-pipes/exhaust_marker_3" unique_id=522294373 instance=ExtResource("4_2u0vj")]
 
 [node name="exhaust_marker_4" type="Node3D" parent="exhaust-pipes" unique_id=1901026355]
 transform = Transform3D(0.78467757, 0.61990416, 0, -0.61990416, 0.78467757, 0, 0, 0, 1, 0.83014756, 0.20041692, -0.09634625)
 
+[node name="CPUParticles3D" parent="exhaust-pipes/exhaust_marker_4" unique_id=1974591873 instance=ExtResource("4_2u0vj")]
+
 [node name="exhaust_marker_5" type="Node3D" parent="exhaust-pipes" unique_id=823673992]
 transform = Transform3D(0.82678974, -0.5625111, 0, 0.5625111, 0.82678974, 0, 0, 0, 1, -0.84248286, 0.14331385, -0.093657844)
+
+[node name="CPUParticles3D" parent="exhaust-pipes/exhaust_marker_5" unique_id=1606931150 instance=ExtResource("4_2u0vj")]
 
 [node name="exhaust_marker_6" type="Node3D" parent="exhaust-pipes" unique_id=546022476]
 transform = Transform3D(0.7702818, 0.63770366, 0, -0.63770366, 0.7702818, 0, 0, 0, 1, 0.8304905, 0.21005788, -0.26628712)
 
+[node name="CPUParticles3D" parent="exhaust-pipes/exhaust_marker_6" unique_id=598951739 instance=ExtResource("4_2u0vj")]
+
 [node name="exhaust_marker_7" type="Node3D" parent="exhaust-pipes" unique_id=1897655975]
 transform = Transform3D(0.8191153, -0.57362896, 0, 0.57362896, 0.8191153, 0, 0, 0, 1, -0.83088887, 0.1505706, -0.24941166)
+
+[node name="CPUParticles3D" parent="exhaust-pipes/exhaust_marker_7" unique_id=203651978 instance=ExtResource("4_2u0vj")]

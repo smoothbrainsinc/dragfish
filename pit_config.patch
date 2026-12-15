@@ -1,0 +1,19 @@
+diff --git a/assets/components/pit_area_ui_controller.gd b/assets/components/pit_area_ui_controller.gd
+index 9cc9426..f2bbfc9 100644
+--- a/assets/components/pit_area_ui_controller.gd
++++ b/assets/components/pit_area_ui_controller.gd
+@@ -28,13 +28,10 @@ func _ready() -> void:
+ 	if not GameManager.player_car_config:
+ 		push_error("[PitUI] No vehicle config in GameManager.")
+ 		return
+-	vehicle_config = ResourceLoader.load(
+-		GameManager.player_car_config.resource_path,
+-		"",
+-		ResourceLoader.CACHE_MODE_IGNORE
+-	) as VehicleConfig
++	# Edit the SAME object GameManager and the car-select screen hold.
++	# A separate copy (CACHE_MODE_IGNORE) left the race running stale values.
++	vehicle_config = GameManager.player_car_config
+ 	vehicle_config.ensure_local_wheel_configs()
+-	GameManager.player_car_config = vehicle_config
+ 	_load_vehicle()

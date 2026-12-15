@@ -28,13 +28,8 @@ func _ready() -> void:
 	if not GameManager.player_car_config:
 		push_error("[PitUI] No vehicle config in GameManager.")
 		return
-	vehicle_config = ResourceLoader.load(
-		GameManager.player_car_config.resource_path,
-		"",
-		ResourceLoader.CACHE_MODE_IGNORE
-	) as VehicleConfig
+	vehicle_config = GameManager.player_car_config
 	vehicle_config.ensure_local_wheel_configs()
-	GameManager.player_car_config = vehicle_config
 	_load_vehicle()
 
 
