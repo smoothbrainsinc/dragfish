@@ -75,6 +75,7 @@ void fragment() {
 	vec4 albedo_tex = texture(texture_albedo, UV);
 	ALBEDO = albedo_tex.rgb;
 	ALPHA = albedo_tex.a;
+	ALPHA_SCISSOR_THRESHOLD = 0.5;
 }
 """
 

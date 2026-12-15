@@ -2,8 +2,6 @@ extends Node
 
 @export var underwater_color := Color(0.03, 0.26, 0.38)
 @export var underwater_density := 0.012
-@export var inner_island_radius := 135.0
-@export var outer_lake_radius := 760.0
 @export var caustics_strength := 0.75
 @export var caustics_scale := 0.12
 
@@ -15,34 +13,34 @@ var _was_underwater := false
 
 const UNDERWATER_SPATIAL_SHADER := """
 shader_type spatial;
-render_mode unshaded, depth_test_disabled, depth_draw_never, cull_disabled;
+render_mode unshaded, depth_test_disabled, depth_draw_never, cull_disabled, blend_mix;
 
-uniform sampler2D screen_tex : hint_screen_texture, filter_linear_mipmap;
 uniform sampler2D depth_tex : hint_depth_texture, filter_nearest;
 uniform vec3 tint_color : source_color = vec3(0.04, 0.36, 0.48);
 uniform float water_level = 0.0;
 uniform float caustics_strength = 0.75;
 uniform float caustics_scale = 0.12;
 
-vec2 hash2(vec2 p) {
-	return fract(sin(vec2(dot(p, vec2(127.1, 311.7)), dot(p, vec2(269.5, 183.3)))) * 43758.5453);
-}
+float fast_caustic(vec2 uv, float t) {
+	vec2 p = mod(uv * 6.2831853, 6.2831853) - 250.0;
+	vec2 i = p;
+	float c = 1.0;
+	float inten = 0.005;
 
-float voronoi_caustic(vec2 x, float time_offset) {
-	vec2 n = floor(x);
-	vec2 f = fract(x);
-	float m = 8.0;
-	for (int j = -1; j <= 1; j++) {
-		for (int i = -1; i <= 1; i++) {
-			vec2 g = vec2(float(i), float(j));
-			vec2 o = hash2(n + g);
-			o = 0.5 + 0.5 * sin(time_offset + 6.2831 * o);
-			vec2 r = g + o - f;
-			float d = dot(r, r);
-			m = min(m, d);
-		}
+	for (int n = 0; n < 3; n++) {
+		float time_step = t * (1.0 - (3.5 / float(n + 1)));
+		i = p + vec2(
+			cos(time_step - i.x) + sin(time_step + i.y),
+			sin(time_step - i.y) + cos(time_step + i.x)
+		);
+		c += 1.0 / length(vec2(
+			p.x / (sin(i.x + time_step) / inten),
+			p.y / (cos(i.y + time_step) / inten)
+		));
 	}
-	return pow(clamp(1.0 - sqrt(m), 0.0, 1.0), 3.0);
+	c /= 3.0;
+	c = 1.17 - pow(c, 1.4);
+	return pow(abs(c), 7.0);
 }
 
 void vertex() {
@@ -50,46 +48,40 @@ void vertex() {
 }
 
 void fragment() {
-	vec2 wave_offset = vec2(
-		sin(SCREEN_UV.y * 18.0 + TIME * 2.2) * 0.002,
-		cos(SCREEN_UV.x * 15.0 + TIME * 1.8) * 0.0018
-	);
-	vec2 uv = clamp(SCREEN_UV + wave_offset, vec2(0.001), vec2(0.999));
-	vec3 col = texture(screen_tex, uv).rgb;
+	vec3 overlay_col = tint_color * 0.45;
+	float overlay_alpha = 0.22;
 
-	// Godot 4 Forward+ Reverse-Z depth reconstruction
-	float raw_depth = texture(depth_tex, uv).r;
+	// Reconstruct 3D world position from depth buffer to project caustics
+	float raw_depth = texture(depth_tex, SCREEN_UV).r;
 	if (raw_depth > 0.00001) {
-		vec3 ndc = vec3(uv * 2.0 - 1.0, raw_depth);
+		vec3 ndc = vec3(SCREEN_UV * 2.0 - 1.0, raw_depth);
 		vec4 view_pos = INV_PROJECTION_MATRIX * vec4(ndc, 1.0);
 		view_pos.xyz /= view_pos.w;
 		vec3 world_pos = (INV_VIEW_MATRIX * vec4(view_pos.xyz, 1.0)).xyz;
 
 		float submerge_depth = water_level - world_pos.y;
 		if (submerge_depth > 0.05) {
-			vec2 c_uv1 = world_pos.xz * caustics_scale + vec2(TIME * 0.05, TIME * 0.03);
-			vec2 c_uv2 = world_pos.xz * (caustics_scale * 1.4) - vec2(TIME * 0.04, TIME * 0.06);
-			float c1 = voronoi_caustic(c_uv1, TIME * 1.5);
-			float c2 = voronoi_caustic(c_uv2, TIME * 1.2);
-			float caustic_web = min(c1, c2) * 2.5 + (c1 + c2) * 0.4;
-
+			float caustic_web = fast_caustic(world_pos.xz * caustics_scale * 0.18, TIME * 0.8);
 			float depth_fade = exp(-submerge_depth * 0.02);
-			float dist_fade = exp(-length(view_pos.xyz) * 0.012);
-			col += vec3(0.45, 0.88, 1.0) * caustic_web * caustics_strength * depth_fade * dist_fade;
+			float dist_fade = exp(-length(view_pos.xyz) * 0.015);
+			float caustic_intensity = clamp(caustic_web * caustics_strength * depth_fade * dist_fade, 0.0, 0.85);
+
+			overlay_col += vec3(0.45, 0.88, 1.0) * caustic_intensity * 1.4;
+			overlay_alpha = max(overlay_alpha, caustic_intensity * 0.65);
 		}
 	}
 
-	col.r *= 0.65;
-	col.g *= 0.92;
-	col = mix(col, col * tint_color * 2.0, 0.28);
-
+	// Soft edge vignette
 	float dist = distance(SCREEN_UV, vec2(0.5));
-	col *= smoothstep(0.98, 0.38, dist);
+	float vignette = smoothstep(0.38, 0.98, dist);
+	overlay_col = mix(overlay_col, vec3(0.01, 0.08, 0.14), vignette * 0.7);
+	overlay_alpha = max(overlay_alpha, vignette * 0.45);
 
-	ALBEDO = col;
-	ALPHA = 1.0;
+	ALBEDO = overlay_col;
+	ALPHA = overlay_alpha;
 }
 """
+
 
 func _ready() -> void:
 	_underwater_env = Environment.new()
@@ -142,12 +134,8 @@ func _process(_delta: float) -> void:
 		_quad_mesh_instance.reparent(cam, false)
 
 	var cam_pos := cam.global_position
-	var lake_center := Vector2(_water.global_position.x, _water.global_position.z)
-	var dist_from_center := Vector2(cam_pos.x, cam_pos.z).distance_to(lake_center)
-	var in_lake_ring := dist_from_center > inner_island_radius and dist_from_center < outer_lake_radius
-
 	var surface_y := _water.get_wave_height(Vector2(cam_pos.x, cam_pos.z))
-	var is_underwater := in_lake_ring and (cam_pos.y < surface_y)
+	var is_underwater := cam_pos.y < surface_y
 
 	if is_underwater:
 		_underwater_env.fog_density = underwater_density

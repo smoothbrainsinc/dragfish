@@ -4,6 +4,7 @@
 [ext_resource type="Script" uid="uid://gq3oecp72a27" path="res://Lakes/pentagram_lake/water_surface.gd" id="1_xq386"]
 [ext_resource type="Texture2D" uid="uid://dewrt0uqkcexo" path="res://cloudnoise_foam.webp" id="2_xharj"]
 [ext_resource type="Script" uid="uid://dguc0dqpgvjsq" path="res://Lakes/pentagram_lake/underwater_effect.gd" id="4_h8fgu"]
+[ext_resource type="PackedScene" uid="uid://pmbdd2nw7qy4" path="res://Lakes/pentagram_lake/water_volume.tscn" id="5_evcjg"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_vankq"]
 
@@ -79,9 +80,11 @@ shader_parameter/foam_noise = ExtResource("2_xharj")
 shader_parameter/normal_strength = 0.18000000855
 shader_parameter/refraction_strength = 0.025
 
-[node name="pentagram_lake" type="Node3D" unique_id=1661883337 node_paths=PackedStringArray("water_mesh") groups=["water_surface"]]
+[node name="pentagram_lake" type="Node3D" unique_id=1661883337 node_paths=PackedStringArray("water_mesh", "water_volume") groups=["water_surface"]]
+transform = Transform3D(0.9999404, -0.010919009, 0, 0.010919009, 0.9999404, 0, 0, 0, 1, 0, 0, 0)
 script = ExtResource("1_xq386")
 water_mesh = NodePath("water")
+water_volume = NodePath("water_volume")
 
 [node name="water" type="MeshInstance3D" parent="." unique_id=987951741 groups=["water_surface"]]
 mesh = SubResource("ArrayMesh_ci6is")
@@ -90,3 +93,6 @@ surface_material_override/0 = SubResource("ShaderMaterial_ucowr")
 
 [node name="UnderwaterEffect" type="Node" parent="water" unique_id=158995899]
 script = ExtResource("4_h8fgu")
+underwater_density = 0.006
+
+[node name="water_volume" parent="." unique_id=1220058059 instance=ExtResource("5_evcjg")]

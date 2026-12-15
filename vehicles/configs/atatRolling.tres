@@ -1,11 +1,10 @@
-[gd_resource type="Resource" script_class="VehicleConfig" format=3]
+[gd_resource type="Resource" script_class="VehicleConfig" format=3 uid="uid://dl3uaie3e8vsn"]
 
-[ext_resource type="Script" path="res://scripts/game/vehicle/resources/EngineConfig.gd" id="1_yg2pi"]
-[ext_resource type="Script" path="res://scripts/game/vehicle/resources/TireConfig.gd" id="2_t8tva"]
-[ext_resource type="Resource" path="res://vehicles/classes/tweeker_front_stock.tres" id="3_xe78j"]
-[ext_resource type="Resource" path="res://vehicles/classes/tweeker_rear_stock.tres" id="4_tio73"]
-[ext_resource type="Script" path="res://scripts/game/vehicle/resources/VehicleConfig.gd" id="5_mbwif"]
-[ext_resource type="Script" path="res://scripts/game/vehicle/resources/TransmissionConfig.gd" id="6_pp73s"]
+[ext_resource type="Script" uid="uid://b1tj1mogl0gcl" path="res://scripts/game/vehicle/resources/EngineConfig.gd" id="1_yg2pi"]
+[ext_resource type="Script" uid="uid://e1de066ck228" path="res://scripts/game/vehicle/resources/TireConfig.gd" id="2_t8tva"]
+[ext_resource type="Script" uid="uid://dgwtba5ryj11c" path="res://Wheelconfig.gd" id="3_tvrh3"]
+[ext_resource type="Script" uid="uid://b4dutpl7gc2pl" path="res://scripts/game/vehicle/resources/VehicleConfig.gd" id="5_mbwif"]
+[ext_resource type="Script" uid="uid://du1enhren7ngr" path="res://scripts/game/vehicle/resources/TransmissionConfig.gd" id="6_pp73s"]
 [ext_resource type="Resource" path="res://vehicles/classes/tweeker_class.tres" id="7_f73in"]
 
 [sub_resource type="Resource" id="Resource_saind"]
@@ -28,10 +27,32 @@ script = ExtResource("2_t8tva")
 compound_name = "Mud Terrain"
 friction_coefficient = 0.9
 
+[sub_resource type="Resource" id="Resource_lr6ta"]
+script = ExtResource("3_tvrh3")
+roll_influence = 0.1
+radius = 1.2
+rest_length = 0.999
+suspension_travel = 0.444
+suspension_stiffness = 5.88
+damping_compression = 0.83
+damping_relaxation = 0.88
+metadata/_custom_type_script = "uid://dgwtba5ryj11c"
+
 [sub_resource type="Resource" id="Resource_74kk4"]
 script = ExtResource("2_t8tva")
 compound_name = "Mud Terrain"
 friction_coefficient = 0.95
+
+[sub_resource type="Resource" id="Resource_vlcsi"]
+script = ExtResource("3_tvrh3")
+roll_influence = 0.1
+radius = 1.2
+rest_length = 0.999
+suspension_travel = 0.444
+suspension_stiffness = 5.88
+damping_compression = 0.83
+damping_relaxation = 0.88
+metadata/_custom_type_script = "uid://dgwtba5ryj11c"
 
 [sub_resource type="Resource" id="Resource_qvit1"]
 script = ExtResource("6_pp73s")
@@ -45,8 +66,8 @@ display_name = "AT-AT"
 description = "a beast"
 vehicle_class = ExtResource("7_f73in")
 mass = 3000.0
-front_wheel_config = ExtResource("3_xe78j")
-rear_wheel_config = ExtResource("4_tio73")
+front_wheel_config = SubResource("Resource_lr6ta")
+rear_wheel_config = SubResource("Resource_vlcsi")
 engine = SubResource("Resource_saind")
 transmission = SubResource("Resource_qvit1")
 front_tires = SubResource("Resource_0cyxf")

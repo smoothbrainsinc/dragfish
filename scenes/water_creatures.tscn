@@ -10,6 +10,9 @@
 
 [node name="FishSchool" type="Node3D" parent="." unique_id=1080093227]
 script = ExtResource("1_pat3b")
+fish_model_path = "uid://byp37dat8m6ss"
+surface_y = -0.1
+max_depth = -25.0
 
 [node name="blue_gill2" parent="." unique_id=776176130 instance=ExtResource("2_sbaja")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.845, -6, 0)

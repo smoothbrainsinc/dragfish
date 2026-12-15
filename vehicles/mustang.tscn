@@ -26,12 +26,10 @@ shape = SubResource("ConvexPolygonShape3D_4xfoi")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.726, 0.398, 0.997)
 use_as_steering = true
 wheel_radius = 0.4
-metadata/_edit_lock_ = true
 
 [node name="WheelFL" type="MeshInstance3D" parent="wheelFL" unique_id=960034147]
 mesh = ExtResource("2_cwgna")
 skeleton = NodePath("")
-metadata/_edit_lock_ = true
 
 [node name="wheelFR" type="VehicleWheel3D" parent="." unique_id=1078987878]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.726, 0.398, 0.997)
@@ -47,13 +45,11 @@ skeleton = NodePath("")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.726, 0.398, -1.327)
 use_as_traction = true
 wheel_radius = 0.4
-metadata/_edit_lock_ = true
 
 [node name="WheelRL" type="MeshInstance3D" parent="wheelRL" unique_id=1244587961]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.00039976835, -0.00020000339, -0.00029861927)
 mesh = ExtResource("2_cwgna")
 skeleton = NodePath("")
-metadata/_edit_lock_ = true
 
 [node name="wheelRR" type="VehicleWheel3D" parent="." unique_id=334795210]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.726, 0.398, -1.327)
