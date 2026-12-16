@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="CarSetup" format=3 uid="uid://bvgy43dc50rfx"]
+
+[ext_resource type="Resource" uid="uid://bjrm7upj3rodi" path="res://vehicles/car_classes/meth_head.tres" id="1_vmk8n"]
+[ext_resource type="Script" uid="uid://b6lur4g20mltj" path="res://scripts/game/vehicle/resources/CarSetup.gd" id="2_brq1s"]
+
+[resource]
+script = ExtResource("2_brq1s")
+vehicle_name = "dragonDDD"
+display_name = "DragonDDD"
+description = "nuts"
+car_class = ExtResource("1_vmk8n")
+scene_path = "uid://v2dax4ejvrr2"

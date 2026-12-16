@@ -15,6 +15,10 @@ particles_anim_loop = false
 material = SubResource("StandardMaterial3D_4fu3u")
 size = Vector2(0.5, 0.5)
 
+[sub_resource type="Gradient" id="Gradient_bkbyv"]
+offsets = PackedFloat32Array(0, 0.1659836, 0.43237704, 0.5758197, 0.93237704)
+colors = PackedColorArray(0, 0, 0, 1, 0.80927616, 0.48270643, 0.09166258, 1, 1, 1, 1, 1, 0.9776557, 0.84357476, 0.05737698, 1, 0.97629565, 0.8340532, 0, 1)
+
 [node name="CPUParticles3D" type="CPUParticles3D" unique_id=1478183737]
 amount = 16
 lifetime = 0.3
@@ -25,8 +29,9 @@ spread = 15.0
 gravity = Vector3(0, 0, 0)
 initial_velocity_min = 5.0
 initial_velocity_max = 10.0
-scale_amount_min = 0.25
-scale_amount_max = 0.5
+scale_amount_min = 7.0
+scale_amount_max = 15.0
 color = Color(1, 0.85430586, 0.58383155, 1)
+color_ramp = SubResource("Gradient_bkbyv")
 anim_speed_min = 10.3
 anim_speed_max = 35.84

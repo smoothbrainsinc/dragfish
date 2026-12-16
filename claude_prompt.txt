@@ -1,0 +1,122 @@
+
+________________________________________________________________________________________
+ignore the above.
+this is supposed to have those tres shared by eevery car in the class. than all i would need is to make the pits different but put the values that are changeable there. and ill make a pit for each class. and thats all thats able to be changed.. run off the basic .tres for sthe classes and have one file that changes. from the pit. the vehicle body and vehicle wheel. like the locations and shit. all that can be done at one time , for the class, and its set. does that sense. thats what im supposed to do but got to fucking sidetracked and now have a monstrosity, it is unnecessarily complicated.  does that make sense. so how do we go abbout tdoing that
+
+You're describing a real design, and the class resource already has slots for it. I'm checking what's in the repo before I say how to get there.
+
+Yes, it makes sense. It's also close to what you already have: VehicleClassConfig has tunable_properties and property_limits for exactly this, they're just empty and nothing is built around them.
+
+Why it's a mess now. There are three places holding physics values: the car's .tres, the pit, and the .tscn wheel nodes. The autosync plugin copies from one to another whenever you hit Ctrl+S. Every copy is a place for the values to disagree. Your downforce 0.1 and front travel 0.01 are two examples of that.
+
+The design:
+
+Class file = all the stock values. Mass, drag, downforce, wheel physics, and probably engine, transmission and tires. meth_head_stock.tres already holds these, so you add one field to VehicleClassConfig pointing at it.
+Car file = a tiny setup file. Just name, class, scene, and an overrides list like downforce = 2.0, front travel = 0.1.
+At race time the game builds the car from the class stock plus that car's overrides. The pit edits the same overrides and SAVE writes only the car file.
+Wheel nodes in the .tscn become geometry only: positions and meshes, no physics values.
+You make one pit per class. The class's tunable_properties and limits decide what shows up and how far it can go.
+
+That gives one place for each value, so the three copies can't disagree. The things that go away are the autosync plugin, WheelSync, ensure_local_wheel_configs, and the duplicate wheel .tres files per car. Resetting a car just clears its overrides.
+
+Migration: I'd write a script that compares each of your 7 cars to its class stock and turns the differences into overrides. Nothing you've tuned gets lost, and I'd check it against your current log numbers before deleting anything.
+
+One decision before I start: do all cars in a class share the same engine, transmission and tires? Right now they don't (dragonDDD is 4998 HP and real_drag is 22391 HP, both meth_head). If yes, those go in the class file and the cars just differ by tune. If no, an engine stays something a car can override.
+
+i only have a few cars and none are set up properly anyways. fuck it. we are not making this to fit what we have. clean start for it. we can make a list of everything we need and everything to deletre that should make it much easier. i can dial the fuckin cares in later. id rather have it done properly instead the disadster it became
+
+I'm mapping everything that touches vehicle config so the keep and delete lists are accurate.
+
+Agreed, clean start. Here is the list.
+
+What the new system is made of (4 things):
+
+One class file per class (meth_head.tres, tweeker.tres, broke_fuck.tres). It holds every stock value: body (mass, center of mass, drag, frontal area, downforce, steer angle, brake force), front and rear wheel physics, engine, transmission and tires. It also lists which values the pit may change and the min and max for each. The wheel configs are embedded in it, so there are no separate front/rear stock files.
+One small file per car (CarSetup). It holds the name, the class, the scene, and a tune list like downforce_coefficient = 2.0, front.suspension_travel = 0.1. It holds only what you changed from stock.
+The runtime config. At race time the game builds the config from class stock plus the car's tune. VehicleConfig becomes this runtime object and is never saved, so VehicleController and the other consumers keep reading config.mass and so on.
+One generic pit script. Each spinbox in a class's pit scene gets a key name, like front.suspension_travel. The pit clamps to the class limits, SAVE writes only that car's CarSetup, and RESET clears the tune list. You build one pit scene per class and the same script runs them all.
+
+New code to write:
+
+VehicleClassConfig: fields above, replacing the empty tunable_properties and property_limits
+CarSetup resource, plus VehicleConfig.build(setup)
+GameManager: scan CarSetup files, build the config, and delete the default-config fallback
+Pit controller: key-based rewrite, a small PitSpinBox with a tune_key
+A log line at race start that prints every effective value (this would have caught the downforce 0.1 problem immediately)
+Move Wheelconfig.gd out of the repo root into scripts/game/vehicle/resources/
+
+Delete:
+
+addons/wheel_autosync/ and its entry in project.godot
+scripts/tools/wheel_sync.gd and tools/sync_wheels.gd (and their .uid files)
+pit_config.patch in the repo root (my broken patch, which got committed) and test_config.tres
+All 12 files in vehicles/classes/ (replaced by the 3 class files)
+All 7 car .tres files in vehicles/configs/ (replaced by 7 tiny setup files)
+In VehicleConfig.gd: save(), reset_to_class_stock(), ensure_local_wheel_configs(), _localize(), and the per-car wheel and powertrain exports
+The hand-wired per-widget code in pit_area_ui_controller.gd (255 lines, replaced by the generic version)
+
+Check before deleting: scripts/test_scene.gd and vehicles/configs/test_scene.tscn (probably dead), and mustang_lo_poly.tscn sitting in the configs folder.
+
+Left alone: the car .tscn files, the engine, transmission and tire modules, the race and timing code, and RunLogger. The wheel physics values stored in the car .tscn files become unused, and I'd strip them last.
+
+Build order, with a race test after each step:
+
+Data classes and the build() function
+The meth_head class file, reusing the engine, transmission and tire configs already inside meth_head_stock.tres so nothing gets lost
+GameManager and the car-select screen
+VehicleController.initialize() and the log line
+The generic pit
+The deletions
+
+I'll put all 7 cars in meth_head with no tune until you tell me which go in the other classes.
+
+Say go and I'll start with steps 1 and 2.
+
+That screenshot gives me the class split: AT-AT and Buckit in Tweeker, Real Drag / DragonDDD / Real Drag 2 / Krissie in Meth Head, Mustang GT in Broke Fuck. I'm treating that as the go-ahead for steps 1 and 2, which only add new files and don't touch anything you run today. I'll try to get a Godot binary here so I can test the code instead of guessing.
+
+Continue
+
+Testing the new code against your project in my sandbox. I'm working around a UID lookup problem that only affects my copy.
+
+broke_fuck_stock.tres has no engine, transmission or tires at all, so it was never set up. The generator will fill missing parts from Meth Head and print a warning, so you can replace them later.
+
+It works. Now I'm cleaning up my sandbox and packaging only the code, not the files I generated here, because you should generate them from your own local files.
+
+Car data step1
+ZIP
+
+Continue
+
+Steps 1 and 2 are done and tested. I ran them headless in Godot 4.7.1 against your repo, not in the editor window.
+
+What was tested: the generator built 3 class files and 7 car setup files. A car with tune values built the right config, and the class stock stayed unchanged. Values that aren't tunable were ignored, out-of-range values were clamped, a value set back to stock was dropped from the tune, and a save and reload kept the tune. All 7 cars built with a valid powertrain.
+Broke Fuck gap: broke_fuck_stock.tres never had an engine, transmission or tires. The generator copies them from Meth Head and prints a warning, so you can replace them in broke_fuck.tres.
+Your starting values: the class files take their stock values from your old *_stock.tres files. The pit limits are my defaults (for example downforce 0 to 10, front/rear travel 0.01 to 0.5), and you can edit them in each class file.
+What changes today: nothing you run. The only edit to existing code is one line in VehicleConfig.gd. The cars, the pit and the race still use the old files until step 3.
+
+Install:
+
+cd ~/dragfish && unzip -o ~/Downloads/car_data_step1.zip
+sed -i '/^@export var vehicle_class: VehicleClassConfig/a var car_class: CarClass' scripts/game/vehicle/resources/VehicleConfig.gd
+grep -n "var car_class" scripts/game/vehicle/resources/VehicleConfig.gd
+
+Then in Godot:
+
+Open tools/build_car_data.gd in the script editor and press File > Run (Ctrl+Shift+X).
+The Output panel should print 3 [CarData] class ... lines and 7 [CarData] car ... lines. Warnings about broke_fuck are expected.
+Check that res://vehicles/car_classes/ has 3 files and res://vehicles/cars/ has 7.
+
+Send me the Output text when it's done and I'll start step 3, GameManager and the car-select screen.
+
+Godot Engine v4.7.1.stable.official (c) 2007-present Juan Linietsky, Ariel Manzur & Godot Contributors.
+--- Debug adapter server started on port 6006 ---
+--- GDScript language server started on port 6005 ---
+[CarData] class meth_head: mass=2300 downforce=5.00 front travel=0.10 rear travel=0.10
+[CarData] class tweeker: mass=3000 downforce=0.00 front travel=0.12 rear travel=0.35
+  WARNING: core/variant/variant_utility.cpp:1033 - [CarData] class broke_fuck had no engine - copied from meth_head. Replace it in broke_fuck.tres
+  WARNING: core/variant/variant_utility.cpp:1033 - [CarData] class broke_fuck had no transmission - copied from meth_head. Replace it in broke_fuck.tres
+  WARNING: core/variant/variant_utility.cpp:1033 - [CarData] class broke_fuck had no front_tires - copied from meth_head. Replace it in broke_fuck.tres
+  WARNING: core/variant/variant_utility.cpp:1033 - [CarData] class broke_fuck had no rear_tires - copied from meth_head. Replace it in broke_fuck.tres
+[CarData] class broke_fuck: mass=1000 downforce=0.00 front travel=0.20 rear travel=0.20
+  ERROR: (7) res://scripts/tools/CarDataBuilder.gd:140 - Invalid call function 'build' in base 'Resource (CarSetup)': Attempt to call a method on a placeholder instance. Check if the script is in tool mode.
+[CarData] done. Check res://vehicles/car_classes/ and res://vehicles/cars/

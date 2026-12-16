@@ -76,6 +76,7 @@ mass = 1700.0
 center_of_mass_offset = Vector3(0, -0.506, -0.799)
 drag_coefficient = 0.9
 frontal_area = 3.5
+downforce_coefficient = 5.0
 front_wheel_config = SubResource("Resource_vbjan")
 rear_wheel_config = SubResource("Resource_3x5my")
 engine = SubResource("Resource_i61f7")

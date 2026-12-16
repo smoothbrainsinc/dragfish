@@ -21,6 +21,7 @@ enum ShiftStrategy {
 @export var display_name: String = ""
 @export var description: String = ""
 @export var vehicle_class: VehicleClassConfig  # which class this car belongs to
+var car_class: CarClass
 
 @export_group("Body")
 @export var mass: float = 1000.0

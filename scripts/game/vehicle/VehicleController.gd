@@ -79,7 +79,8 @@ func initialize(config: VehicleConfig, player: bool) -> void:
 	mass = config.mass
 	center_of_mass_mode = CENTER_OF_MASS_MODE_CUSTOM
 	center_of_mass = config.center_of_mass_offset
-
+	Log.d(Log.Category.GENERAL, "[Body] mass=%.0f com=%s downforce=%.2f" % [mass, center_of_mass, config.downforce_coefficient])
+	
 	initialized = true
 	set_physics_process(false)
 
@@ -87,7 +88,7 @@ func initialize(config: VehicleConfig, player: bool) -> void:
 	Log.d(Log.Category.GENERAL, "[VehicleController] Initialized: " + str(name))
 	Log.d(Log.Category.GENERAL, "Vehicle forward basis.z = " + str(transform.basis.z))
 	Log.d(Log.Category.GENERAL, "Speed sign = " + str(linear_velocity))
-
+	
 func start_vehicle() -> void:
 	if not initialized:
 		return

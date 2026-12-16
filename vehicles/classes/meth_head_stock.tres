@@ -49,6 +49,7 @@ vehicle_class = ExtResource("4_3cqsi")
 mass = 2300.0
 drag_coefficient = 0.5
 frontal_area = 0.93
+downforce_coefficient = 5.0
 front_wheel_config = ExtResource("1_1vxbq")
 rear_wheel_config = ExtResource("2_k1n7g")
 engine = SubResource("Resource_srcpx")

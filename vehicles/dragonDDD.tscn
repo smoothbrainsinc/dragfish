@@ -470,12 +470,12 @@ skeleton = NodePath("")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0006864717, 0.5280407, 0.32713965)
 shape = SubResource("ConvexPolygonShape3D_aqaee")
 
-[node name="body_001" type="MeshInstance3D" parent="." unique_id=1729123025]
+[node name="exhaust_pipes" type="MeshInstance3D" parent="." unique_id=1729123025]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.00045044225, 0.29039237, 0.019587224)
 mesh = SubResource("ArrayMesh_88fdg")
 skeleton = NodePath("")
 
-[node name="body_002" type="MeshInstance3D" parent="." unique_id=1784848853]
+[node name="exhaust_markers" type="MeshInstance3D" parent="." unique_id=1784848853]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.00045010517, 0.40415937, 0.0064725447)
 mesh = SubResource("ArrayMesh_upyaw")
 skeleton = NodePath("")

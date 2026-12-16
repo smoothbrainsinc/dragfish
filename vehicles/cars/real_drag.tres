@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="CarSetup" format=3 uid="uid://ii505u7gexer"]
+
+[ext_resource type="Resource" uid="uid://bjrm7upj3rodi" path="res://vehicles/car_classes/meth_head.tres" id="1_p8sgp"]
+[ext_resource type="Script" uid="uid://b6lur4g20mltj" path="res://scripts/game/vehicle/resources/CarSetup.gd" id="2_puyb4"]
+
+[resource]
+script = ExtResource("2_puyb4")
+vehicle_name = "real_drag"
+display_name = "Real Drag"
+description = "My dragster"
+car_class = ExtResource("1_p8sgp")
+scene_path = "res://vehicles/real_drag.tscn"

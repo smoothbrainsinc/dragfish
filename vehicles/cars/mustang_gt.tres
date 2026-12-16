@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="CarSetup" format=3 uid="uid://dd3bu0bo5wmwb"]
+
+[ext_resource type="Resource" uid="uid://twyxhuhj4q10" path="res://vehicles/car_classes/broke_fuck.tres" id="1_sbdk5"]
+[ext_resource type="Script" uid="uid://b6lur4g20mltj" path="res://scripts/game/vehicle/resources/CarSetup.gd" id="2_gubp5"]
+
+[resource]
+script = ExtResource("2_gubp5")
+vehicle_name = "mustang_gt"
+display_name = "Mustang GT"
+description = "'65 Mustang, lifted, mud tires, roll cage. Budget build, not fast, doesn't care."
+car_class = ExtResource("1_sbdk5")
+scene_path = "res://vehicles/mustang.tscn"
