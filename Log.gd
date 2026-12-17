@@ -20,7 +20,7 @@ var enabled: Dictionary = {
 	Category.RACE: true,
 	Category.CAMERA: false,
 	Category.UI: false,
-	Category.WORLD: false,      # fish, weeds, water, fps
+	Category.WORLD: true,      # fish, weeds, water, fps
 	Category.TEST: false,
 }
 

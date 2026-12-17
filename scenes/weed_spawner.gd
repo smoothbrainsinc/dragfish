@@ -1,3 +1,4 @@
+@tool
 extends MeshInstance3D
 
 @export var weed_model_path: String = "res://assets/models/fishes/reeds2.glb"
@@ -9,14 +10,24 @@ extends MeshInstance3D
 @export var patch_radius: float = 100.0
 @export var use_patch: bool = false
 @export var saved_multimesh: MultiMesh = null
+@export_tool_button("Scatter reeds") var scatter_button: Callable = _build_multimesh
+
+var _instance: MultiMeshInstance3D
 
 func _ready():
-	if saved_multimesh:
-		var mmi = MultiMeshInstance3D.new()
-		mmi.multimesh = saved_multimesh
-		add_child(mmi)
+	_show_weeds()
+
+## Draw whatever was scattered in the editor. Nothing is generated at game start.
+func _show_weeds():
+	if _instance:
+		_instance.free()
+		_instance = null
+	if not saved_multimesh:
 		return
-	_build_multimesh()
+	# No owner, so only saved_multimesh is written to the scene
+	_instance = MultiMeshInstance3D.new()
+	_instance.multimesh = saved_multimesh
+	add_child(_instance)
 
 func _build_multimesh():
 	var weed_mesh = _load_mesh(weed_model_path)
@@ -73,10 +84,11 @@ func _build_multimesh():
 		mm.set_instance_transform(i, Transform3D(my_basis, local_pos))
 
 	saved_multimesh = mm
-	var mmi = MultiMeshInstance3D.new()
-	mmi.multimesh = mm
-	add_child(mmi)
-	Log.d(Log.Category.WORLD, "WeedSpawner: placed %d weeds in %d valid faces" % [weed_count, valid_tris.size()])
+	_show_weeds()
+	if Engine.is_editor_hint():
+		Engine.get_singleton("EditorInterface").mark_scene_as_unsaved()
+	# print, not Log: autoloads aren't available to a tool script in the editor
+	print("WeedSpawner: placed %d weeds in %d valid faces" % [weed_count, valid_tris.size()])
 
 func _pick_weighted_tri(tris: Array, areas: Array, total: float) -> int:
 	var r = randf() * total

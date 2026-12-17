@@ -1,8 +1,8 @@
 # WheelConfig.gd
-# res://scripts/game/vehicle/resources/WheelConfig.gd
+# res://scripts/game/vehicle/resources/Wheelconfig.gd
 #
 # Holds the physics values for one axle (front or rear).
-# This is the single source of truth for all wheel physics.
+# Stock values live in the class file; a car's tune overrides them.
 # Wheel radius is geometry: it stays on each car's .tscn wheel nodes.
 
 class_name WheelConfig
@@ -41,19 +41,3 @@ func apply_to_wheel(wheel: VehicleWheel3D) -> void:
 	wheel.suspension_max_force  = suspension_max_force
 	wheel.damping_compression   = damping_compression
 	wheel.damping_relaxation    = damping_relaxation
-
-
-## Read current values FROM a wheel INTO this config.
-## Used by the pit to snapshot what's on the car before saving.
-func read_from_wheel(wheel: VehicleWheel3D) -> void:
-	engine_force        = wheel.engine_force
-	brake               = wheel.brake
-	steering            = wheel.steering
-	roll_influence      = wheel.wheel_roll_influence
-	rest_length         = wheel.wheel_rest_length
-	friction_slip       = wheel.wheel_friction_slip
-	suspension_travel   = wheel.suspension_travel
-	suspension_stiffness = wheel.suspension_stiffness
-	suspension_max_force = wheel.suspension_max_force
-	damping_compression = wheel.damping_compression
-	damping_relaxation  = wheel.damping_relaxation

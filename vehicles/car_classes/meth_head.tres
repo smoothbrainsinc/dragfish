@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" uid="uid://b1tj1mogl0gcl" path="res://scripts/game/vehicle/resources/EngineConfig.gd" id="1_bkw1e"]
 [ext_resource type="Script" uid="uid://e1de066ck228" path="res://scripts/game/vehicle/resources/TireConfig.gd" id="2_odev5"]
-[ext_resource type="Script" uid="uid://dgwtba5ryj11c" path="res://Wheelconfig.gd" id="3_xk4eh"]
+[ext_resource type="Script" uid="uid://dgwtba5ryj11c" path="res://scripts/game/vehicle/resources/Wheelconfig.gd" id="3_xk4eh"]
 [ext_resource type="Script" uid="uid://cdw7uvw38b4ug" path="res://scripts/game/vehicle/resources/CarClass.gd" id="4_eceud"]
 [ext_resource type="Script" uid="uid://du1enhren7ngr" path="res://scripts/game/vehicle/resources/TransmissionConfig.gd" id="5_jj8ya"]
 

@@ -11,6 +11,10 @@ description = "My dragster"
 car_class = ExtResource("1_p8sgp")
 scene_path = "res://vehicles/real_drag.tscn"
 tune = {
+"front.damping_compression": 1.5,
+"front.damping_relaxation": 2.0,
 "front.friction_slip": 200.0,
+"rear.damping_compression": 1.5,
+"rear.damping_relaxation": 2.0,
 "rear.friction_slip": 200.0
 }
