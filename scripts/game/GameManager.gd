@@ -2,28 +2,21 @@ extends Node
 ## Game Manager - Vehicle discovery and spawning
 ## IMPORTANT: Vehicle scenes MUST have VehicleController script attached to VehicleBody3D root
 
-const VEHICLE_SCENES_FOLDER = "res://vehicles/"
-const VEHICLE_CONFIGS_FOLDER = "res://vehicles/configs/"
+const CARS_FOLDER := "res://vehicles/cars/"
+const DEFAULT_PIT := "res://assets/components/pit_area_ui.tscn"
 
-# Available vehicles
-var available_vehicles: Array[VehicleConfig] = []
+# Every car found in CARS_FOLDER
+var available_vehicles: Array[CarSetup] = []
 
-# Selected vehicles for race
-var player_car_config: VehicleConfig
-var npc_car_config: VehicleConfig
-var last_raced_config: VehicleConfig
+# Selected cars for race
+var player_car: CarSetup
+var npc_car: CarSetup
+var last_raced_car: CarSetup
 
 # Lane assignment (1 = farthest right, counting up going left)
 var player_lane: int = 1
 var npc_lane: int = 2
 var active_lanes: Array[int] = []
-
-# For tuning screen
-var selected_vehicle_for_tuning: VehicleConfig
-var player_car_data: Dictionary = {}
-
-# Store wheel modifications
-var wheel_modifications: Dictionary = {}
 
 # Spawn markers, index 0 = lane 1
 var lane_spawns: Array[Marker3D] = []
@@ -32,81 +25,34 @@ func _ready() -> void:
 	Log.d(Log.Category.RACE, "[GameManager] Initializing...")
 	discover_vehicles()
 
-## Discover vehicles by scanning scenes folder
-## Uses matching .tres if found, otherwise generates default config
+## Load every CarSetup .tres. No setup file = the car is not in the game.
 func discover_vehicles() -> void:
 	available_vehicles.clear()
-	var dir = DirAccess.open(VEHICLE_SCENES_FOLDER)
-	if not dir:
-		push_error("[GameManager] Cannot open vehicles folder: " + VEHICLE_SCENES_FOLDER)
-		return
-
-	Log.d(Log.Category.RACE, "[GameManager] Scanning for vehicles...")
-	dir.list_dir_begin()
-	var file_name = dir.get_next()
-	while file_name != "":
-		if file_name.ends_with(".tscn") and not file_name.begins_with("."):
-			var vehicle_name = file_name.get_basename()
-			var scene_path = VEHICLE_SCENES_FOLDER + file_name
-			var specific_tres = VEHICLE_CONFIGS_FOLDER + vehicle_name + ".tres"
-
-			var config: VehicleConfig
-			if ResourceLoader.exists(specific_tres):
-				config = load(specific_tres) as VehicleConfig
-				if config:
-					Log.d(Log.Category.RACE, "  ✓ %s (custom config, %d HP)" % [vehicle_name, config.get_horsepower()])
-			else:
-				config = _create_default_config(vehicle_name, scene_path)
-				Log.d(Log.Category.RACE, "  ✓ %s (default config)" % vehicle_name)
-
-			if config and config.is_valid():
-				available_vehicles.append(config)
-			else:
-				push_warning("  ✗ Invalid config for: " + vehicle_name)
-		file_name = dir.get_next()
-	dir.list_dir_end()
+	# ResourceLoader lists real resource names in exported builds too
+	for file_name in ResourceLoader.list_directory(CARS_FOLDER):
+		if not file_name.ends_with(".tres"):
+			continue
+		var setup := load(CARS_FOLDER + file_name) as CarSetup
+		if setup == null or setup.car_class == null or setup.scene_path.is_empty():
+			push_warning("[GameManager] Invalid car file: " + file_name)
+			continue
+		available_vehicles.append(setup)
+		Log.d(Log.Category.RACE, "  ✓ %s (%s)" % [setup.vehicle_name, setup.car_class.class_id])
 
 	if available_vehicles.is_empty():
-		push_error("[GameManager] No vehicles found in: " + VEHICLE_SCENES_FOLDER)
+		push_error("[GameManager] No cars found in: " + CARS_FOLDER)
 	else:
-		Log.d(Log.Category.RACE, "[GameManager] Found %d vehicles" % available_vehicles.size())
+		Log.d(Log.Category.RACE, "[GameManager] Found %d cars" % available_vehicles.size())
 
-## Generate a default config for any vehicle without a .tres
-func _create_default_config(vehicle_name: String, scene_path: String) -> VehicleConfig:
-	var config = VehicleConfig.new()
-	config.vehicle_name = vehicle_name
-	config.display_name = vehicle_name.replace("_", " ").capitalize()
-	config.scene_path = scene_path
-	config.mass = 1500.0
-
-	var engine = EngineConfig.new()
-	engine.idle_rpm = 1000.0
-	engine.redline_rpm = 15000.0
-	engine.rev_limiter_rpm = 17500.0
-	engine.torque_curve = {
-		1000.0: 200.0,
-		3000.0: 3500.0,
-		5000.0: 4000.0,
-		7000.0: 3500.0
-	}
-	config.engine = engine
-
-	var trans = TransmissionConfig.new()
-	trans.gear_ratios.assign([3.50, 2.10, 1.50, 1.00])
-	trans.final_drive = 4.10
-	config.transmission = trans
-
-	var tires = TireConfig.new()
-	tires.compound_name = "Street"
-	tires.friction_coefficient = 1.0
-	config.front_tires = tires
-	config.rear_tires = tires
-
-	return config
-
-## Get list of available vehicles
-func get_available_vehicles() -> Array[VehicleConfig]:
+## Get list of available cars
+func get_available_vehicles() -> Array[CarSetup]:
 	return available_vehicles
+
+## The pit screen for the selected car's class
+func pit_scene_path() -> String:
+	if player_car and not player_car.car_class.pit_scene.is_empty():
+		return player_car.car_class.pit_scene
+	return DEFAULT_PIT
 
 ## Set spawn point markers. Array must be pre-sorted lane 1..N (index 0 = lane 1).
 func set_spawn_markers(markers: Array[Marker3D]) -> void:
@@ -118,9 +64,10 @@ func set_spawn_markers(markers: Array[Marker3D]) -> void:
 
 ## Spawn vehicle body only (NO script attachment here)
 ## RaceManager handles script attachment after add_child
-func spawn_vehicle(config: VehicleConfig, is_player: bool, lane: int) -> VehicleBody3D:
+func spawn_vehicle(setup: CarSetup, is_player: bool, lane: int) -> VehicleBody3D:
+	var config: VehicleConfig = setup.build() if setup else null
 	if not config or not config.is_valid():
-		push_error("[GameManager] Invalid config for spawn!")
+		push_error("[GameManager] Invalid car for spawn!")
 		return null
 	if lane_spawns.is_empty():
 		push_error("[GameManager] Spawn markers not set! Call set_spawn_markers() first.")
@@ -128,6 +75,8 @@ func spawn_vehicle(config: VehicleConfig, is_player: bool, lane: int) -> Vehicle
 	if lane < 1 or lane > lane_spawns.size():
 		push_error("[GameManager] Lane %d out of range (have %d lanes)!" % [lane, lane_spawns.size()])
 		return null
+
+	Log.d(Log.Category.SETUP, setup.describe(config))
 
 	var scene = load(config.scene_path)
 	if not scene:
@@ -155,8 +104,8 @@ func spawn_vehicle(config: VehicleConfig, is_player: bool, lane: int) -> Vehicle
 
 ## Debug info
 func get_debug_info() -> String:
-	return "Vehicles: %d, Selected: %s vs %s" % [
+	return "Cars: %d, Selected: %s vs %s" % [
 		available_vehicles.size(),
-		player_car_config.display_name if player_car_config else "None",
-		npc_car_config.display_name if npc_car_config else "None"
+		player_car.display_name if player_car else "None",
+		npc_car.display_name if npc_car else "None"
 	]

@@ -1,6 +1,6 @@
 [gd_resource type="Resource" script_class="CarSetup" format=3 uid="uid://b3j8jj7nxxfo0"]
 
-[ext_resource type="Resource" uid="uid://d1ibpqbry78u6" path="res://vehicles/car_classes/tweeker.tres" id="1_y7wmt"]
+[ext_resource type="Resource" uid="uid://twyxhuhj4q10" path="res://vehicles/car_classes/broke_fuck.tres" id="1_y7wmt"]
 [ext_resource type="Script" uid="uid://b6lur4g20mltj" path="res://scripts/game/vehicle/resources/CarSetup.gd" id="2_f6cr0"]
 
 [resource]

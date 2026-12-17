@@ -4,6 +4,7 @@
 # Cars never copy these values - they only store what they change (CarSetup.tune).
 # The game never writes to this file.
 
+@tool
 class_name CarClass
 extends Resource
 
@@ -21,6 +22,8 @@ const SUBS := {
 @export var display_name: String = ""
 @export var description: String = ""
 @export var tach_face: Texture2D
+## This class's pit screen. Empty = the default pit.
+@export_file("*.tscn") var pit_scene: String = ""
 
 @export_group("Body")
 @export var mass: float = 1000.0

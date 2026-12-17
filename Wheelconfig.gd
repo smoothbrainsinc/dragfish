@@ -3,7 +3,7 @@
 #
 # Holds the physics values for one axle (front or rear).
 # This is the single source of truth for all wheel physics.
-# The .tscn wheel node values are ignored — _ready() always writes from here.
+# Wheel radius is geometry: it stays on each car's .tscn wheel nodes.
 
 class_name WheelConfig
 extends Resource
@@ -15,7 +15,6 @@ extends Resource
 
 @export_group("Wheel")
 @export var roll_influence: float = 0.1
-@export var radius: float = 0.5
 @export var rest_length: float = 0.15
 @export var friction_slip: float = 10.5
 
@@ -35,7 +34,6 @@ func apply_to_wheel(wheel: VehicleWheel3D) -> void:
 	wheel.brake                 = brake
 	wheel.steering              = steering
 	wheel.wheel_roll_influence  = roll_influence
-	wheel.wheel_radius          = radius
 	wheel.wheel_rest_length     = rest_length
 	wheel.wheel_friction_slip   = friction_slip
 	wheel.suspension_travel     = suspension_travel
@@ -52,7 +50,6 @@ func read_from_wheel(wheel: VehicleWheel3D) -> void:
 	brake               = wheel.brake
 	steering            = wheel.steering
 	roll_influence      = wheel.wheel_roll_influence
-	radius              = wheel.wheel_radius
 	rest_length         = wheel.wheel_rest_length
 	friction_slip       = wheel.wheel_friction_slip
 	suspension_travel   = wheel.suspension_travel

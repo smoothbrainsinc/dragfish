@@ -16,15 +16,15 @@ func _ready():
 		return
 	GameManager.set_spawn_markers(spawns)
 
-	if not GameManager.player_car_config:
+	if not GameManager.player_car:
 		push_error("[RaceManager] No player vehicle selected!")
 		return
 
 	Log.d(Log.Category.RACE, "[RaceManager] Starting race:")
-	Log.d(Log.Category.RACE, "  Player: %s (lane %d)" % [GameManager.player_car_config.display_name, GameManager.player_lane])
+	Log.d(Log.Category.RACE, "  Player: %s (lane %d)" % [GameManager.player_car.display_name, GameManager.player_lane])
 	Log.d(Log.Category.RACE, "  NPC: %s%s" % [
-		GameManager.npc_car_config.display_name if GameManager.npc_car_config else "None",
-		" (lane %d)" % GameManager.npc_lane if GameManager.npc_car_config else ""
+		GameManager.npc_car.display_name if GameManager.npc_car else "None",
+		" (lane %d)" % GameManager.npc_lane if GameManager.npc_car else ""
 	])
 
 	await spawn_vehicles()
@@ -69,7 +69,7 @@ func spawn_vehicles() -> void:
 
 	# === SPAWN PLAYER ===
 	Log.d(Log.Category.RACE, "\n[RaceManager] Spawning player vehicle...")
-	var player_body = GameManager.spawn_vehicle(GameManager.player_car_config, true, GameManager.player_lane)
+	var player_body = GameManager.spawn_vehicle(GameManager.player_car, true, GameManager.player_lane)
 
 	if not player_body:
 		push_error("[RaceManager] Failed to spawn player!")
@@ -94,20 +94,20 @@ func spawn_vehicles() -> void:
 
 	player_vehicle.add_to_group("lane_%d_vehicle" % player_lane_num)
 	player_vehicle.add_to_group("player_vehicle")
-	player_vehicle.initialize(GameManager.player_car_config, true)
+	player_vehicle.initialize(player_body.get_meta("config"), true)
 	player_vehicle.start_vehicle()
 	active.append(player_lane_num)
 
 	Log.d(Log.Category.RACE, "  ✓ Player ready: %s at %s (lane %d)" % [
-		GameManager.player_car_config.vehicle_name,
+		GameManager.player_car.vehicle_name,
 		player_spawn_marker.global_position,
 		player_lane_num
 	])
 
 	# === SPAWN NPC (optional) ===
-	if GameManager.npc_car_config != null:
+	if GameManager.npc_car != null:
 		Log.d(Log.Category.RACE, "\n[RaceManager] Spawning NPC vehicle...")
-		var npc_body = GameManager.spawn_vehicle(GameManager.npc_car_config, false, GameManager.npc_lane)
+		var npc_body = GameManager.spawn_vehicle(GameManager.npc_car, false, GameManager.npc_lane)
 
 		if not npc_body:
 			push_error("[RaceManager] Failed to spawn NPC!")
@@ -132,12 +132,12 @@ func spawn_vehicles() -> void:
 
 		npc_vehicle.add_to_group("lane_%d_vehicle" % npc_lane_num)
 		npc_vehicle.add_to_group("npc_vehicle")
-		npc_vehicle.initialize(GameManager.npc_car_config, false)
+		npc_vehicle.initialize(npc_body.get_meta("config"), false)
 		npc_vehicle.start_vehicle()
 		active.append(npc_lane_num)
 
 		Log.d(Log.Category.RACE, "  ✓ NPC ready: %s at %s (lane %d)" % [
-			GameManager.npc_car_config.vehicle_name,
+			GameManager.npc_car.vehicle_name,
 			npc_spawn_marker.global_position,
 			npc_lane_num
 		])

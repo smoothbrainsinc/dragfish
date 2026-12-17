@@ -5,7 +5,7 @@
 [ext_resource type="Script" uid="uid://dgwtba5ryj11c" path="res://Wheelconfig.gd" id="3_tvrh3"]
 [ext_resource type="Script" uid="uid://b4dutpl7gc2pl" path="res://scripts/game/vehicle/resources/VehicleConfig.gd" id="5_mbwif"]
 [ext_resource type="Script" uid="uid://du1enhren7ngr" path="res://scripts/game/vehicle/resources/TransmissionConfig.gd" id="6_pp73s"]
-[ext_resource type="Resource" path="res://vehicles/classes/tweeker_class.tres" id="7_f73in"]
+[ext_resource type="Resource" uid="uid://cb5o87pwv1vtk" path="res://vehicles/classes/broke_fuck_class.tres" id="6_tvrh3"]
 
 [sub_resource type="Resource" id="Resource_saind"]
 script = ExtResource("1_yg2pi")
@@ -29,13 +29,8 @@ friction_coefficient = 0.9
 
 [sub_resource type="Resource" id="Resource_lr6ta"]
 script = ExtResource("3_tvrh3")
-roll_influence = 0.1
-radius = 1.2
 rest_length = 0.999
 suspension_travel = 0.444
-suspension_stiffness = 5.88
-damping_compression = 0.83
-damping_relaxation = 0.88
 metadata/_custom_type_script = "uid://dgwtba5ryj11c"
 
 [sub_resource type="Resource" id="Resource_74kk4"]
@@ -45,13 +40,8 @@ friction_coefficient = 0.95
 
 [sub_resource type="Resource" id="Resource_vlcsi"]
 script = ExtResource("3_tvrh3")
-roll_influence = 0.1
-radius = 1.2
 rest_length = 0.999
 suspension_travel = 0.444
-suspension_stiffness = 5.88
-damping_compression = 0.83
-damping_relaxation = 0.88
 metadata/_custom_type_script = "uid://dgwtba5ryj11c"
 
 [sub_resource type="Resource" id="Resource_qvit1"]
@@ -64,7 +54,7 @@ script = ExtResource("5_mbwif")
 vehicle_name = "ATAT_Rolling"
 display_name = "AT-AT"
 description = "a beast"
-vehicle_class = ExtResource("7_f73in")
+vehicle_class = ExtResource("6_tvrh3")
 mass = 3000.0
 front_wheel_config = SubResource("Resource_lr6ta")
 rear_wheel_config = SubResource("Resource_vlcsi")

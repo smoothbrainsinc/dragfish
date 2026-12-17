@@ -27,7 +27,6 @@ friction_coefficient = 0.9
 
 [sub_resource type="Resource" id="Resource_db62v"]
 script = ExtResource("3_t761e")
-radius = 1.2
 rest_length = 0.22
 friction_slip = 6.66
 suspension_travel = 0.12
@@ -41,7 +40,6 @@ friction_coefficient = 0.95
 
 [sub_resource type="Resource" id="Resource_54emq"]
 script = ExtResource("3_t761e")
-radius = 1.2
 rest_length = 0.4
 friction_slip = 4.2
 suspension_travel = 0.35

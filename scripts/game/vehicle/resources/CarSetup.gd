@@ -2,6 +2,7 @@
 # One small .tres per car. Holds identity + ONLY what differs from the class stock.
 # This is the only file the pit saves.
 
+@tool
 class_name CarSetup
 extends Resource
 
@@ -110,12 +111,30 @@ func _apply(c: VehicleConfig, key: String, value: Variant) -> void:
 	target.set(parts[1], value)
 
 
-## One line per tuned value, for the race-start log.
+## Every value the car is actually running, for the race-start log.
+## A "*" marks a value that comes from this car's tune, not the class stock.
 func describe(c: VehicleConfig) -> String:
 	var lines := PackedStringArray()
-	lines.push_back("[Setup] %s class=%s mass=%.0f downforce=%.2f" % [vehicle_name, car_class.class_id, c.mass, c.downforce_coefficient])
-	lines.push_back("[Setup] front travel=%.2f rest=%.2f stiff=%.2f | rear travel=%.2f rest=%.2f stiff=%.2f" % [
-		c.front_wheel_config.suspension_travel, c.front_wheel_config.rest_length, c.front_wheel_config.suspension_stiffness,
-		c.rear_wheel_config.suspension_travel, c.rear_wheel_config.rest_length, c.rear_wheel_config.suspension_stiffness])
-	lines.push_back("[Setup] tune=%s" % str(tune))
+	lines.push_back("[Setup] ===== %s (class %s) =====" % [vehicle_name, car_class.class_id])
+	var body := PackedStringArray()
+	for key in ["mass", "center_of_mass_offset", "drag_coefficient", "frontal_area",
+			"downforce_coefficient", "max_steer_angle", "brake_force"]:
+		body.push_back("%s=%s%s" % [key, c.get(key), "*" if tune.has(key) else ""])
+	lines.push_back("[Setup] body: " + ", ".join(body))
+	var parts := {
+		"front": c.front_wheel_config, "rear": c.rear_wheel_config,
+		"engine": c.engine, "transmission": c.transmission,
+		"front_tires": c.front_tires, "rear_tires": c.rear_tires,
+	}
+	for part in parts:
+		var res: Resource = parts[part]
+		var values := PackedStringArray()
+		for prop in res.get_property_list():
+			# only the script's own @export values
+			var flags: int = PROPERTY_USAGE_SCRIPT_VARIABLE | PROPERTY_USAGE_STORAGE
+			if prop.usage & flags != flags:
+				continue
+			var mark := "*" if tune.has(part + "." + prop.name) else ""
+			values.push_back("%s=%s%s" % [prop.name, res.get(prop.name), mark])
+		lines.push_back("[Setup] %s: %s" % [part, ", ".join(values)])
 	return "\n".join(lines)

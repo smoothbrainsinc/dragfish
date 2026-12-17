@@ -3,7 +3,6 @@ extends Node
 signal race_complete(winner)
 
 const RACE_SCENE = "res://scenes/pluto_raceway.tscn"
-const PIT_SCENE = "res://assets/components/pit_area_ui.tscn"
 const CAR_SELECTION_SCENE = "res://scenes/new_car_selection_screen.tscn"
 
 var start_tree: Node3D
@@ -99,7 +98,7 @@ func _on_rematch_requested() -> void:
 
 func _on_rematch_garage_requested() -> void:
 	finish_line_scene.visible = false
-	get_tree().change_scene_to_file(PIT_SCENE)
+	get_tree().change_scene_to_file(GameManager.pit_scene_path())
 
 func _on_new_race_requested() -> void:
 	finish_line_scene.visible = false

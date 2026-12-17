@@ -20,15 +20,16 @@ func _ready():
 	
 	Log.d(Log.Category.TEST, "Available vehicles:")
 	for i in range(available.size()):
-		var config: VehicleConfig = available[i]
+		var config: VehicleConfig = available[i].build()
 		Log.d(Log.Category.TEST, "  [%d] %s - %d HP" % [i, config.display_name, config.get_horsepower()])
 	
 	# Use the first vehicle
-	var config: VehicleConfig = available[0]
+	var setup: CarSetup = available[0]
+	var config: VehicleConfig = setup.build()
 	Log.d(Log.Category.TEST, "\nSpawning: %s" % config.display_name)
 	
 	# Step 1: Spawn the vehicle (creates the scene instance)
-	test_vehicle = GameManager.spawn_vehicle(config, true, 0)
+	test_vehicle = GameManager.spawn_vehicle(setup, true, 1)
 	
 	if not test_vehicle:
 		push_error("Failed to spawn vehicle!")
